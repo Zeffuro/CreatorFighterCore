@@ -32,7 +32,7 @@ impl Match {
         Self::with_rules(MatchRules::default())
     }
     pub fn with_rules(rules: MatchRules) -> Self {
-        Self::with_fighters(rules, [CharacterId::Faynominaal; 2])
+        Self::with_fighters(rules, [CharacterId::Striker; 2])
     }
     pub fn with_fighters(rules: MatchRules, characters: [CharacterId; 2]) -> Self {
         let rules = rules.normalized();
@@ -171,7 +171,7 @@ impl Match {
         match self.phase {
             Phase::Intro(n) => {
                 for fighter in &mut self.fighters {
-                    if fighter.character == CharacterId::Qucee {
+                    if fighter.character == CharacterId::Powerhouse {
                         fighter.animation_tick = if n <= 1 {
                             0
                         } else {
@@ -261,7 +261,7 @@ impl Match {
                 f.follow_through_motion(a);
                 if a.kind == Move::Solar
                     && a.tick == a.kind.startup() + 1
-                    && (f.character != CharacterId::Qucee
+                    && (f.character != CharacterId::Powerhouse
                         || !self.projectiles.iter().any(|p| p.owner == i))
                 {
                     self.projectiles.push(Projectile {
@@ -269,14 +269,14 @@ impl Match {
                         x: f.x + Projectile::SPAWN_OFFSET * f.facing,
                         y: f.y + Projectile::HEIGHT,
                         direction: f.facing,
-                        life: if f.character == CharacterId::Qucee {
-                            Projectile::QUCEE_LIFE
+                        life: if f.character == CharacterId::Powerhouse {
+                            Projectile::POWERHOUSE_LIFE
                         } else {
                             ((ARENA_RIGHT - ARENA_LEFT + 192.0) / Projectile::SPEED).ceil() as u16
                         },
                     });
-                    f.dumbbell_out = f.character == CharacterId::Qucee;
-                    self.events.push(if f.character == CharacterId::Qucee {
+                    f.dumbbell_out = f.character == CharacterId::Powerhouse;
+                    self.events.push(if f.character == CharacterId::Powerhouse {
                         Event::DumbbellThrown { player: i }
                     } else {
                         Event::Shot
@@ -374,7 +374,7 @@ impl Match {
             self.resolve_contact(owner, id, level, source_x, point);
         }
         let projectile_owners = self.fighters.each_ref().map(|owner| {
-            owner.character != CharacterId::Qucee
+            owner.character != CharacterId::Powerhouse
                 || (owner.stun == 0 && owner.hp > 0 && owner.knockdown == 0)
         });
         let mut surviving = Vec::new();

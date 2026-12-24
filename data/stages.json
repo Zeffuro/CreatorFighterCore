@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "stages": [
+    {
+      "layers": [
+        {
+          "id": "sky",
+          "kind": "sky",
+          "delta": 0.15
+        },
+        {
+          "id": "midground",
+          "kind": "flags",
+          "delta": 0.45
+        },
+        {
+          "id": "pitch",
+          "kind": "pitch",
+          "delta": 1.0
+        }
+      ],
+      "controllers": [
+        {
+          "id": "ambient",
+          "targets": [
+            "midground"
+          ],
+          "trigger": "always",
+          "action": "sine",
+          "period_ticks": 180,
+          "amplitude": [
+            2,
+            0
+          ]
+        }
+      ],
+      "ground_y": 296,
+      "camera": {
+        "max_pan": 48,
+        "smoothing": 5
+      },
+      "id": "arena-one",
+      "names": {
+        "en": "Arena One",
+        "nl": "Arena Een"
+      }
+    },
+    {
+      "layers": [
+        {
+          "id": "sky",
+          "kind": "sky",
+          "delta": 0.15
+        },
+        {
+          "id": "midground",
+          "kind": "flags",
+          "delta": 0.45
+        },
+        {
+          "id": "pitch",
+          "kind": "pitch",
+          "delta": 1.0
+        }
+      ],
+      "controllers": [
+        {
+          "id": "ambient",
+          "targets": [
+            "midground"
+          ],
+          "trigger": "always",
+          "action": "sine",
+          "period_ticks": 180,
+          "amplitude": [
+            2,
+            0
+          ]
+        }
+      ],
+      "ground_y": 296,
+      "camera": {
+        "max_pan": 48,
+        "smoothing": 5
+      },
+      "id": "arena-two",
+      "names": {
+        "en": "Arena Two",
+        "nl": "Arena Twee"
+      }
+    }
+  ]
+}

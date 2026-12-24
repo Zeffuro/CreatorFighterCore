@@ -3,7 +3,7 @@ use super::*;
 impl Match {
     fn cpu_projectile_reaches(&self) -> bool {
         let me = &self.fighters[1];
-        if me.character != CharacterId::Qucee {
+        if me.character != CharacterId::Powerhouse {
             return true;
         }
         let direction = if self.fighters[0].x >= me.x {
@@ -16,7 +16,7 @@ impl Match {
             x: me.x + direction * Projectile::SPAWN_OFFSET,
             y: Projectile::HEIGHT,
             direction,
-            life: Projectile::QUCEE_LIFE,
+            life: Projectile::POWERHOUSE_LIFE,
         };
         let first = projectile.hitbox();
         projectile.x += direction * Projectile::SPEED * f32::from(projectile.life);

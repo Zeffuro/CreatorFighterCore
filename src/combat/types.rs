@@ -247,7 +247,7 @@ impl Projectile {
     pub(super) const SPAWN_OFFSET: f32 = 76.0;
     pub(super) const HEIGHT: f32 = 114.0;
     pub(super) const SPEED: f32 = 5.4;
-    pub(super) const QUCEE_LIFE: u16 = 36;
+    pub(super) const POWERHOUSE_LIFE: u16 = 36;
 
     pub(super) fn hitbox(&self) -> Box2 {
         Box2 {

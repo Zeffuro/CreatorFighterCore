@@ -35,11 +35,11 @@ impl Match {
     }
 
     fn bind_grapple(&mut self, g: Grapple) {
-        if self.fighters[g.attacker].character == super::CharacterId::Qucee {
+        if self.fighters[g.attacker].character == super::CharacterId::Powerhouse {
             self.bind_high_throw(g);
             return;
         }
-        let margin = if self.fighters[1 - g.attacker].character == super::CharacterId::Qucee {
+        let margin = if self.fighters[1 - g.attacker].character == super::CharacterId::Powerhouse {
             176.0
         } else {
             super::throw_motion::landing_margin()
@@ -84,7 +84,7 @@ impl Match {
             } else {
                 ThrowPose::Victim(g.age)
             });
-            f.throw_character = super::CharacterId::Faynominaal;
+            f.throw_character = super::CharacterId::Striker;
         }
     }
 
@@ -130,8 +130,9 @@ impl Match {
             }
             self.bind_grapple(g);
             self.grapple = Some(g);
-            let release_age = if self.fighters[attacker].character == super::CharacterId::Qucee {
-                super::qucee_throw::HIGH_THROW_RELEASE_AGE
+            let release_age = if self.fighters[attacker].character == super::CharacterId::Powerhouse
+            {
+                super::powerhouse_throw::HIGH_THROW_RELEASE_AGE
             } else {
                 THROW_RELEASE_AGE
             };
@@ -203,7 +204,7 @@ impl Match {
         target.vx = 0.0;
         target.vy = 0.0;
         target.y = 0.0;
-        let high = self.fighters[attacker].character == super::CharacterId::Qucee;
+        let high = self.fighters[attacker].character == super::CharacterId::Powerhouse;
         self.fighters[attacker].facing = if high { g.direction } else { -g.direction };
         self.fighters[attacker].attack = Some(Attack {
             id: super::AttackId::from_move(Move::Throw, HitLevel::Mid),

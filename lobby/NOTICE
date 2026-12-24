@@ -1,0 +1,6 @@
+CreatorFighter's signaling protocol, lobby service and native WebRTC transport
+are derived from zeff-boy's zeff-netplay-protocol, zeff-netplay-lobby and
+zeff-netplay-connect crates, https://github.com/zeffuro/zeff-boy.
+
+Copyright (c) 2026 Zeffuro (https://github.com/zeffuro)
+Licensed under MIT OR Apache-2.0; both license texts are included here.

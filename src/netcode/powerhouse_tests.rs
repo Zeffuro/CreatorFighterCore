@@ -6,30 +6,32 @@ fn fighter_order_is_in_the_snapshot_checksum_and_preserved_by_rollback_construct
     let a = Rollback::with_fighters(
         0,
         MatchRules::default(),
-        [CharacterId::Qucee, CharacterId::Faynominaal],
+        [CharacterId::Powerhouse, CharacterId::Striker],
     )
     .unwrap();
     let b = Rollback::with_fighters(
         1,
         MatchRules::default(),
-        [CharacterId::Faynominaal, CharacterId::Qucee],
+        [CharacterId::Striker, CharacterId::Powerhouse],
     )
     .unwrap();
-    assert_eq!(a.game.fighters[0].character, CharacterId::Qucee);
-    assert_eq!(b.game.fighters[1].character, CharacterId::Qucee);
+    assert_eq!(a.game.fighters[0].character, CharacterId::Powerhouse);
+    assert_eq!(b.game.fighters[1].character, CharacterId::Powerhouse);
     assert_ne!(
         checksum(&Snapshot::capture(a.game())),
         checksum(&Snapshot::capture(b.game()))
     );
-    assert!(Rollback::with_fighters(2, MatchRules::default(), [CharacterId::Qucee; 2]).is_err());
+    assert!(
+        Rollback::with_fighters(2, MatchRules::default(), [CharacterId::Powerhouse; 2]).is_err()
+    );
 }
 
 #[test]
-fn late_qucee_high_throw_tech_corrects_predicted_capture_and_only_emits_one_break() {
+fn late_powerhouse_high_throw_tech_corrects_predicted_capture_and_only_emits_one_break() {
     for local in 0..2 {
         let remote = 1 - local;
-        let mut characters = [CharacterId::Faynominaal; 2];
-        characters[local] = CharacterId::Qucee;
+        let mut characters = [CharacterId::Striker; 2];
+        characters[local] = CharacterId::Powerhouse;
         let mut peer = Rollback::with_fighters(local, MatchRules::default(), characters).unwrap();
         peer.game.phase = Phase::Fighting;
         peer.game.fighters[local].x = 400.0;
@@ -93,8 +95,8 @@ fn late_guard_restores_a_flying_dumbbell_and_confirms_one_block_and_replacement(
     for local in 0..2 {
         for facing in [-1.0, 1.0] {
             let remote = 1 - local;
-            let mut characters = [CharacterId::Faynominaal; 2];
-            characters[local] = CharacterId::Qucee;
+            let mut characters = [CharacterId::Striker; 2];
+            characters[local] = CharacterId::Powerhouse;
             let mut peer =
                 Rollback::with_fighters(local, MatchRules::default(), characters).unwrap();
             peer.game.phase = Phase::Fighting;
@@ -171,8 +173,8 @@ fn late_guard_restores_a_flying_dumbbell_and_confirms_one_block_and_replacement(
 #[test]
 fn delayed_second_light_restores_follow_punch_identity_and_confirms_its_effects_once() {
     for local in 0..2 {
-        for attacker in [CharacterId::Faynominaal, CharacterId::Qucee] {
-            for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+        for attacker in [CharacterId::Striker, CharacterId::Powerhouse] {
+            for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
                 for facing in [-1.0, 1.0] {
                     let remote = 1 - local;
                     let mut characters = [victim; 2];

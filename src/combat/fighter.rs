@@ -39,9 +39,9 @@ pub struct Fighter {
 impl Fighter {
     pub fn new(x: f32, facing: f32) -> Self {
         Self {
-            character: super::CharacterId::Faynominaal,
+            character: super::CharacterId::Striker,
             dumbbell_out: false,
-            throw_character: super::CharacterId::Faynominaal,
+            throw_character: super::CharacterId::Striker,
             x,
             y: 0.0,
             vx: 0.0,

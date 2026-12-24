@@ -1,0 +1,28 @@
+[package]
+name = "creator-fighter-connect"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Native direct WebRTC transport for CreatorFighter."
+
+[features]
+default = []
+native = ["dep:anyhow", "dep:async-trait", "dep:bytes", "dep:futures-util", "dep:rtc", "dep:serde_json", "dep:tokio", "dep:tokio-tungstenite", "dep:webrtc"]
+
+[dependencies]
+creator-fighter-protocol = { path = "../protocol" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+anyhow = { version = "1", optional = true }
+async-trait = { version = "0.1", optional = true }
+bytes = { version = "1", optional = true }
+futures-util = { version = "0.3", features = ["sink"], optional = true }
+rtc = { version = "0.21", default-features = false, optional = true }
+serde_json = { version = "1", optional = true }
+tokio = { version = "1", features = ["net", "time", "sync", "rt", "macros"], optional = true }
+tokio-tungstenite = { version = "0.29", default-features = false, features = ["connect", "rustls-tls-webpki-roots"], optional = true }
+webrtc = { version = "0.21", default-features = false, features = ["runtime-tokio", "crypto-ring"], optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+creator-fighter-lobby = { path = "../server" }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }

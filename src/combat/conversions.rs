@@ -3,13 +3,13 @@ use super::{Attack, AttackId, CharacterId, Match};
 #[derive(Clone, Copy, Debug)]
 struct ConversionPolicy {
     retain_stun: bool,
-    stop_qucee_victim_velocity: bool,
-    qucee_pushback: Option<f32>,
+    stop_powerhouse_victim_velocity: bool,
+    powerhouse_pushback: Option<f32>,
 }
 
 fn edge(from: AttackId, to: AttackId) -> Option<ConversionPolicy> {
     use AttackId::*;
-    let (retain_stun, qucee_pushback) = match (from, to) {
+    let (retain_stun, powerhouse_pushback) = match (from, to) {
         (StandPunch, FollowPunch) => (true, Some(0.5)),
         (StandPunch | FollowPunch | LowPunch, StandKick | LowKick | ForwardKick) => {
             (true, Some(1.0))
@@ -22,8 +22,8 @@ fn edge(from: AttackId, to: AttackId) -> Option<ConversionPolicy> {
     };
     Some(ConversionPolicy {
         retain_stun,
-        stop_qucee_victim_velocity: retain_stun,
-        qucee_pushback,
+        stop_powerhouse_victim_velocity: retain_stun,
+        powerhouse_pushback,
     })
 }
 
@@ -33,8 +33,8 @@ pub(super) fn hit_pushback(
     id: AttackId,
     raw: f32,
 ) -> f32 {
-    if character == CharacterId::Qucee {
-        if let Some(limit) = previous.and_then(|from| edge(from, id)?.qucee_pushback) {
+    if character == CharacterId::Powerhouse {
+        if let Some(limit) = previous.and_then(|from| edge(from, id)?.powerhouse_pushback) {
             return raw.signum() * limit;
         }
     }
@@ -67,7 +67,7 @@ impl Match {
             }
             // Accepted confirms retain enough stun for startup, without rescuing a recovered victim.
             victim.stun = victim.stun.max(to.spec().startup + 1);
-            if character == CharacterId::Qucee && policy.stop_qucee_victim_velocity {
+            if character == CharacterId::Powerhouse && policy.stop_powerhouse_victim_velocity {
                 victim.vx = 0.0;
             }
         }
@@ -96,11 +96,11 @@ mod tests {
         ] {
             for sign in [-1.0, 1.0] {
                 assert_eq!(
-                    hit_pushback(CharacterId::Qucee, from, to, 5.0 * sign),
+                    hit_pushback(CharacterId::Powerhouse, from, to, 5.0 * sign),
                     expected * sign
                 );
                 assert_eq!(
-                    hit_pushback(CharacterId::Faynominaal, from, to, 5.0 * sign),
+                    hit_pushback(CharacterId::Striker, from, to, 5.0 * sign),
                     5.0 * sign
                 );
             }
@@ -120,7 +120,7 @@ mod tests {
         ] {
             let mut game = Match::new();
             game.phase = Phase::Fighting;
-            game.fighters[0].character = CharacterId::Qucee;
+            game.fighters[0].character = CharacterId::Powerhouse;
             game.combos[0].active = true;
             game.combos[0].last_attack = predecessor;
             let mut from = Attack::new(Move::Light, super::super::HitLevel::Mid, 8);

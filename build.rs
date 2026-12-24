@@ -66,7 +66,15 @@ fn main() {
     let rules_hash = format!("{:x}", rules.finalize());
     println!("cargo:rustc-env=CF_RULES_HASH={rules_hash}");
     let mut build = Sha256::new();
-    for directory in ["src", "examples", "tests"] {
+    for directory in [
+        "src",
+        "examples",
+        "tests",
+        "data",
+        "web",
+        "lobby/connect/src",
+        "lobby/protocol/src",
+    ] {
         files(Path::new(directory), &mut build);
     }
     for file in ["build.rs", "Cargo.toml", "Cargo.lock"] {

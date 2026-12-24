@@ -13,7 +13,7 @@ struct Bindings {
 }
 
 #[derive(Deserialize)]
-struct QuceeAttachments {
+struct PowerhouseAttachments {
     clips: BTreeMap<String, Vec<Attachments>>,
 }
 
@@ -24,34 +24,34 @@ struct Attachments {
     hips: [f32; 2],
 }
 
-fn qucee_attachments(clip: &str, frame: usize) -> &'static Attachments {
-    static DATA: OnceLock<QuceeAttachments> = OnceLock::new();
+fn powerhouse_attachments(clip: &str, frame: usize) -> &'static Attachments {
+    static DATA: OnceLock<PowerhouseAttachments> = OnceLock::new();
     &DATA
         .get_or_init(|| {
-            serde_json::from_str(include_str!("qucee_attachments.json"))
-                .expect("calibrated Qucee attachments")
+            serde_json::from_str(include_str!("powerhouse_attachments.json"))
+                .expect("calibrated Powerhouse attachments")
         })
         .clips[clip][frame]
 }
 
 pub(super) fn grip(character: CharacterId, frame: usize) -> [f32; 2] {
     match character {
-        CharacterId::Faynominaal => bindings().grip[frame],
-        CharacterId::Qucee => qucee_attachments("throw_over_attacker", frame).grip,
+        CharacterId::Striker => bindings().grip[frame],
+        CharacterId::Powerhouse => powerhouse_attachments("throw_over_attacker", frame).grip,
     }
 }
 
 pub(super) fn collar(character: CharacterId, frame: usize) -> [f32; 2] {
     match character {
-        CharacterId::Faynominaal => bindings().collar[frame],
-        CharacterId::Qucee => qucee_attachments("throw_over_victim", frame).collar,
+        CharacterId::Striker => bindings().collar[frame],
+        CharacterId::Powerhouse => powerhouse_attachments("throw_over_victim", frame).collar,
     }
 }
 
 pub(super) fn hips(character: CharacterId, frame: usize) -> [f32; 2] {
     match character {
-        CharacterId::Faynominaal => bindings().hips[frame],
-        CharacterId::Qucee => qucee_attachments("throw_over_victim", frame).hips,
+        CharacterId::Striker => bindings().hips[frame],
+        CharacterId::Powerhouse => powerhouse_attachments("throw_over_victim", frame).hips,
     }
 }
 
@@ -96,16 +96,16 @@ pub(super) fn attached(
 
 #[cfg(test)]
 pub(super) fn offset(age: u16) -> (f32, f32) {
-    offset_for(age, CharacterId::Faynominaal)
+    offset_for(age, CharacterId::Striker)
 }
 
 pub(super) fn offset_for(age: u16, victim_character: CharacterId) -> (f32, f32) {
     if age < THROW_TOSS_AGE {
         let (attacker, victim) = frames(age);
-        let (x, y) = attached(CharacterId::Faynominaal, victim_character, attacker, victim);
+        let (x, y) = attached(CharacterId::Striker, victim_character, attacker, victim);
         return (x, if age < 8 { 0.0 } else { y });
     }
-    let (x, y) = attached(CharacterId::Faynominaal, victim_character, 2, 2);
+    let (x, y) = attached(CharacterId::Striker, victim_character, 2, 2);
     let before = hips(victim_character, 2);
     let after = hips(victim_character, 3);
     // Keep the hips continuous when the inverted pose becomes a falling pose.
@@ -125,7 +125,7 @@ pub(super) fn landing_margin() -> f32 {
 impl super::Match {
     pub fn grapple_contact_points(&self) -> Option<[[f32; 2]; 2]> {
         let grapple = self.grapple?;
-        let high = self.fighters[grapple.attacker].character == CharacterId::Qucee;
+        let high = self.fighters[grapple.attacker].character == CharacterId::Powerhouse;
         if grapple.age
             >= if high {
                 super::HIGH_THROW_TOSS_AGE
@@ -136,7 +136,7 @@ impl super::Match {
             return None;
         }
         let (a, v) = if high {
-            let frame = super::qucee_pose::throw_frame(grapple.age);
+            let frame = super::powerhouse_pose::throw_frame(grapple.age);
             (frame, frame)
         } else {
             frames(grapple.age)

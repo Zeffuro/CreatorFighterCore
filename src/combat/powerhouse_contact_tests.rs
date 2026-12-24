@@ -37,9 +37,9 @@ const CLIPS: &[&str] = &[
 ];
 
 #[test]
-fn every_qucee_pose_has_own_finite_body_geometry_and_mirrors_without_a_fayno_fallback() {
+fn every_powerhouse_pose_has_own_finite_body_geometry_and_mirrors_without_a_striker_fallback() {
     let data: serde_json::Value =
-        serde_json::from_str(include_str!("qucee_collision.json")).unwrap();
+        serde_json::from_str(include_str!("powerhouse_collision.json")).unwrap();
     assert_ne!(
         data["draft"],
         serde_json::Value::Bool(true),
@@ -53,7 +53,7 @@ fn every_qucee_pose_has_own_finite_body_geometry_and_mirrors_without_a_fayno_fal
         );
         for frame in 0..4 {
             let mut right = Fighter::new(500.0, 1.0);
-            right.character = CharacterId::Qucee;
+            right.character = CharacterId::Powerhouse;
             let mut left = right.clone();
             left.facing = -1.0;
             let r = right.hurtboxes_for_pose(clip, frame);
@@ -99,7 +99,7 @@ fn contact_fixture(
     guard: bool,
 ) -> Option<(i32, u16)> {
     let mut chars = [victim; 2];
-    chars[player] = CharacterId::Qucee;
+    chars[player] = CharacterId::Powerhouse;
     let mut game = Match::with_fighters(MatchRules::default(), chars);
     game.phase = Phase::Fighting;
     let left = match placement {
@@ -180,7 +180,7 @@ fn every_normal_and_headbutt_can_land_using_real_edges_in_both_slots_facings_and
         for player in 0..2 {
             for facing in [-1.0, 1.0] {
                 for placement in 0..3 {
-                    for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+                    for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
                         for guard in [false, true] {
                             let contact = (48..=200).step_by(8).find_map(|separation| {
                                 contact_fixture(
@@ -211,10 +211,10 @@ fn every_normal_and_headbutt_can_land_using_real_edges_in_both_slots_facings_and
 fn thrown_dumbbells_hit_or_guard_once_and_carry_exact_owner_events() {
     for player in 0..2 {
         for facing in [-1.0, 1.0] {
-            for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+            for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
                 for guard in [false, true] {
                     let mut chars = [victim; 2];
-                    chars[player] = CharacterId::Qucee;
+                    chars[player] = CharacterId::Powerhouse;
                     let mut game = Match::with_fighters(MatchRules::default(), chars);
                     game.phase = Phase::Fighting;
                     game.fighters[player].x = 500.0;
@@ -263,10 +263,11 @@ fn thrown_dumbbells_hit_or_guard_once_and_carry_exact_owner_events() {
 }
 
 #[test]
-fn qucee_interruption_removes_the_flying_equipment_on_the_contact_frame_and_fay_shots_persist() {
+fn powerhouse_interruption_removes_the_flying_equipment_on_the_contact_frame_and_fay_shots_persist()
+{
     for player in 0..2 {
-        for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
-            let mut characters = [CharacterId::Faynominaal; 2];
+        for character in [CharacterId::Striker, CharacterId::Powerhouse] {
+            let mut characters = [CharacterId::Striker; 2];
             characters[player] = character;
             let mut game = Match::with_fighters(MatchRules::default(), characters);
             game.phase = Phase::Fighting;
@@ -296,7 +297,7 @@ fn qucee_interruption_removes_the_flying_equipment_on_the_contact_frame_and_fay_
                     .iter()
                     .filter(|projectile| projectile.owner == player)
                     .count(),
-                usize::from(character == CharacterId::Faynominaal)
+                usize::from(character == CharacterId::Striker)
             );
             assert!(!game.fighters[player].dumbbell_out);
             assert!(game.fighters[player].energy < 50.0);
@@ -306,11 +307,11 @@ fn qucee_interruption_removes_the_flying_equipment_on_the_contact_frame_and_fay_
 }
 
 #[test]
-fn qucee_headbutt_startup_can_be_interrupted_without_refunding_its_committed_cost() {
+fn powerhouse_headbutt_startup_can_be_interrupted_without_refunding_its_committed_cost() {
     for player in 0..2 {
         for facing in [-1.0, 1.0] {
-            let mut characters = [CharacterId::Faynominaal; 2];
-            characters[player] = CharacterId::Qucee;
+            let mut characters = [CharacterId::Striker; 2];
+            characters[player] = CharacterId::Powerhouse;
             let mut game = Match::with_fighters(MatchRules::default(), characters);
             game.phase = Phase::Fighting;
             game.fighters[player].x = 500.0;
@@ -336,9 +337,9 @@ fn qucee_headbutt_startup_can_be_interrupted_without_refunding_its_committed_cos
 }
 
 #[test]
-fn capture_and_fresh_tech_dispose_qucee_flying_equipment_without_discarding_fay_shots() {
-    for capturer in [CharacterId::Faynominaal, CharacterId::Qucee] {
-        for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+fn capture_and_fresh_tech_dispose_powerhouse_flying_equipment_without_discarding_fay_shots() {
+    for capturer in [CharacterId::Striker, CharacterId::Powerhouse] {
+        for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
             for player in 0..2 {
                 for facing in [-1.0, 1.0] {
                     for tech in [false, true] {
@@ -374,7 +375,7 @@ fn capture_and_fresh_tech_dispose_qucee_flying_equipment_without_discarding_fay_
                         assert_eq!(game.grapple.is_some(), !tech);
                         assert_eq!(
                             game.projectiles.len(),
-                            usize::from(victim == CharacterId::Faynominaal)
+                            usize::from(victim == CharacterId::Striker)
                         );
                         assert!(!game.fighters[1 - player].dumbbell_out);
                         assert!(game.events.iter().any(|event| if tech {

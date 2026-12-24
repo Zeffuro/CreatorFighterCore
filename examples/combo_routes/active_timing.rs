@@ -28,8 +28,8 @@ fn route(starter: AttackId) -> Vec<AttackId> {
 pub(super) fn run() {
     let mut coverage = Vec::new();
     let mut missing_cells = 0;
-    for attacker in [CharacterId::Faynominaal, CharacterId::Qucee] {
-        for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for attacker in [CharacterId::Striker, CharacterId::Powerhouse] {
+        for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
             for &starter in STARTERS {
                 let route = route(starter);
                 let spec = starter.spec();

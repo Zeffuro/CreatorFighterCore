@@ -4,7 +4,7 @@ impl Match {
     pub(super) fn discard_interrupted_dumbbells(&mut self) {
         self.projectiles.retain(|projectile| {
             let owner = &self.fighters[projectile.owner];
-            owner.character != CharacterId::Qucee
+            owner.character != CharacterId::Powerhouse
                 || (owner.stun == 0
                     && owner.hp > 0
                     && owner.knockdown == 0
@@ -14,7 +14,7 @@ impl Match {
 
     pub(super) fn refresh_equipment(&mut self) {
         for (index, fighter) in self.fighters.iter_mut().enumerate() {
-            fighter.dumbbell_out = fighter.character == CharacterId::Qucee
+            fighter.dumbbell_out = fighter.character == CharacterId::Powerhouse
                 && self
                     .projectiles
                     .iter()

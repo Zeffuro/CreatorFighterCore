@@ -3,7 +3,7 @@ use crate::replay::{replay, RecordedFrame, Snapshot};
 
 fn match_for(player: usize, facing: f32, placement: usize, victim: CharacterId) -> Match {
     let mut characters = [victim; 2];
-    characters[player] = CharacterId::Qucee;
+    characters[player] = CharacterId::Powerhouse;
     let mut game = Match::with_fighters(MatchRules::default(), characters);
     game.phase = Phase::Fighting;
     let left = match placement {
@@ -32,13 +32,16 @@ fn capture(game: &mut Match, player: usize) {
 fn identities_are_explicit_and_survive_round_reset_without_changing_the_default() {
     assert_eq!(
         Match::new(),
-        Match::with_fighters(MatchRules::default(), [CharacterId::Faynominaal; 2])
+        Match::with_fighters(MatchRules::default(), [CharacterId::Striker; 2])
     );
-    assert_eq!(CharacterId::from_id("qucee"), Some(CharacterId::Qucee));
+    assert_eq!(
+        CharacterId::from_id("powerhouse"),
+        Some(CharacterId::Powerhouse)
+    );
     assert_eq!(CharacterId::from_id("unknown"), None);
-    assert_eq!(CharacterId::Qucee.as_str(), "qucee");
+    assert_eq!(CharacterId::Powerhouse.as_str(), "powerhouse");
     for player in 0..2 {
-        let mut game = match_for(player, 1.0, 1, CharacterId::Faynominaal);
+        let mut game = match_for(player, 1.0, 1, CharacterId::Striker);
         let characters = game.fighters.each_ref().map(|fighter| fighter.character);
         game.phase = Phase::RoundEnd {
             ticks: 1,
@@ -51,13 +54,13 @@ fn identities_are_explicit_and_survive_round_reset_without_changing_the_default(
         );
         assert_eq!(
             Snapshot::capture(&game).restore().fighters[player].character,
-            CharacterId::Qucee
+            CharacterId::Powerhouse
         );
     }
 }
 
 #[test]
-fn all_qucee_attacks_show_their_own_four_phases_and_grounded_air_recovery() {
+fn all_powerhouse_attacks_show_their_own_four_phases_and_grounded_air_recovery() {
     for id in [
         AttackId::StandPunch,
         AttackId::FollowPunch,
@@ -75,7 +78,7 @@ fn all_qucee_attacks_show_their_own_four_phases_and_grounded_air_recovery() {
         AttackId::SolarClub,
     ] {
         let mut fighter = Fighter::new(400.0, 1.0);
-        fighter.character = CharacterId::Qucee;
+        fighter.character = CharacterId::Powerhouse;
         if id.spec().stance == AttackStance::Air {
             fighter.y = 50.0;
         }
@@ -114,7 +117,7 @@ fn all_qucee_attacks_show_their_own_four_phases_and_grounded_air_recovery() {
 #[test]
 fn dumbbell_is_single_bounded_and_replaced_during_recovery_without_repeating_an_edge() {
     for player in 0..2 {
-        let mut game = match_for(player, 1.0, 1, CharacterId::Faynominaal);
+        let mut game = match_for(player, 1.0, 1, CharacterId::Striker);
         game.fighters[player].x = 200.0;
         game.fighters[1 - player].x = 850.0;
         let mut saw_flight = false;
@@ -155,7 +158,7 @@ fn dumbbell_is_single_bounded_and_replaced_during_recovery_without_repeating_an_
 
 #[test]
 fn an_existing_dumbbell_rejects_another_commit_without_spending_meter() {
-    let mut game = match_for(0, 1.0, 1, CharacterId::Faynominaal);
+    let mut game = match_for(0, 1.0, 1, CharacterId::Striker);
     game.fighters[1].x = 850.0;
     game.projectiles.push(Projectile {
         owner: 0,
@@ -185,7 +188,7 @@ fn high_throw_tech_and_fixed_landing_are_identical_in_both_slots_facings_and_wal
     for player in 0..2 {
         for facing in [-1.0, 1.0] {
             for placement in 0..3 {
-                for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+                for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
                     let mut game = match_for(player, facing, placement, victim);
                     capture(&mut game, player);
                     let mut peak = 0.0_f32;
@@ -226,7 +229,7 @@ fn high_throw_tech_and_fixed_landing_are_identical_in_both_slots_facings_and_wal
 fn high_throw_keeps_the_fresh_tech_window_and_does_not_accept_late_tech() {
     for player in 0..2 {
         for age in 1..=8 {
-            let mut game = match_for(player, 1.0, 1, CharacterId::Faynominaal);
+            let mut game = match_for(player, 1.0, 1, CharacterId::Striker);
             capture(&mut game, player);
             for _ in 1..age {
                 game.step([Input::default(); 2]);
@@ -252,7 +255,7 @@ fn high_throw_keeps_the_fresh_tech_window_and_does_not_accept_late_tech() {
 fn every_high_throw_age_restores_exactly_and_interruption_never_deals_landing_damage() {
     for player in 0..2 {
         for age in 0..HIGH_THROW_RELEASE_AGE {
-            let mut original = match_for(player, 1.0, 1, CharacterId::Faynominaal);
+            let mut original = match_for(player, 1.0, 1, CharacterId::Striker);
             capture(&mut original, player);
             for _ in 0..age {
                 original.step([Input::default(); 2]);
@@ -289,7 +292,7 @@ fn every_high_throw_age_restores_exactly_and_interruption_never_deals_landing_da
 #[test]
 fn timeout_at_every_high_throw_age_clears_the_bind_without_damage_or_floating_bodies() {
     for age in 0..HIGH_THROW_RELEASE_AGE {
-        let mut game = match_for(0, 1.0, 1, CharacterId::Faynominaal);
+        let mut game = match_for(0, 1.0, 1, CharacterId::Striker);
         capture(&mut game, 0);
         for _ in 0..age {
             game.step([Input::default(); 2]);
@@ -307,9 +310,9 @@ fn timeout_at_every_high_throw_age_clears_the_bind_without_damage_or_floating_bo
 }
 
 #[test]
-fn qucee_throw_recovery_keeps_the_landing_pose() {
+fn powerhouse_throw_recovery_keeps_the_landing_pose() {
     let mut fighter = Fighter::new(400.0, 1.0);
-    fighter.character = CharacterId::Qucee;
+    fighter.character = CharacterId::Powerhouse;
     fighter.attack = Some(Attack {
         id: AttackId::Throw,
         kind: Move::Throw,
@@ -325,10 +328,10 @@ fn qucee_throw_recovery_keeps_the_landing_pose() {
 }
 
 #[test]
-fn qucee_intro_restarts_from_zero_for_actual_initial_and_shorter_later_rounds() {
+fn powerhouse_intro_restarts_from_zero_for_actual_initial_and_shorter_later_rounds() {
     for player in 0..2 {
-        let mut characters = [CharacterId::Faynominaal; 2];
-        characters[player] = CharacterId::Qucee;
+        let mut characters = [CharacterId::Striker; 2];
+        characters[player] = CharacterId::Powerhouse;
         let mut game = Match::with_fighters(MatchRules::default(), characters);
         game.tick = 90_000;
         for duration in [90_u16, 75] {
@@ -359,8 +362,8 @@ fn qucee_intro_restarts_from_zero_for_actual_initial_and_shorter_later_rounds() 
 }
 
 #[test]
-fn each_qucee_owns_one_dumbbell_and_round_spawn_restores_both_equipment_sets() {
-    let mut game = Match::with_fighters(MatchRules::default(), [CharacterId::Qucee; 2]);
+fn each_powerhouse_owns_one_dumbbell_and_round_spawn_restores_both_equipment_sets() {
+    let mut game = Match::with_fighters(MatchRules::default(), [CharacterId::Powerhouse; 2]);
     game.phase = Phase::Fighting;
     game.fighters[0].x = 100.0;
     game.fighters[1].x = 924.0;
@@ -398,14 +401,14 @@ fn each_qucee_owns_one_dumbbell_and_round_spawn_restores_both_equipment_sets() {
     assert!(game
         .fighters
         .iter()
-        .all(|fighter| fighter.character == CharacterId::Qucee && !fighter.dumbbell_out));
+        .all(|fighter| fighter.character == CharacterId::Powerhouse && !fighter.dumbbell_out));
 }
 
 #[test]
 fn lethal_high_throw_lands_once_before_the_round_result_and_interrupted_ko_never_lands() {
     for player in 0..2 {
         for facing in [-1.0, 1.0] {
-            for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+            for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
                 let mut game = match_for(player, facing, 1, victim);
                 capture(&mut game, player);
                 game.fighters[1 - player].hp = Move::Throw.damage() - 1;
@@ -464,15 +467,15 @@ fn lethal_high_throw_lands_once_before_the_round_result_and_interrupted_ko_never
 
 #[test]
 fn mixed_throw_lifts_bind_the_actual_victim_collar_and_preserve_hips_at_toss() {
-    for attacker in [CharacterId::Faynominaal, CharacterId::Qucee] {
-        for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for attacker in [CharacterId::Striker, CharacterId::Powerhouse] {
+        for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
             for player in 0..2 {
                 for facing in [-1.0, 1.0] {
                     for placement in 0..3 {
                         let mut game = match_for(player, facing, placement, victim);
                         game.fighters[player].character = attacker;
                         capture(&mut game, player);
-                        let toss = if attacker == CharacterId::Qucee {
+                        let toss = if attacker == CharacterId::Powerhouse {
                             HIGH_THROW_TOSS_AGE
                         } else {
                             THROW_TOSS_AGE

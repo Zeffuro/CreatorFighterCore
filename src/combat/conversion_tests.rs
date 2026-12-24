@@ -109,8 +109,8 @@ fn starter(game: &mut Match, player: usize) {
 
 #[test]
 fn confirmed_two_jabs_convert_to_kick_heavy_and_either_meter_finisher() {
-    for attacker in [CharacterId::Faynominaal, CharacterId::Qucee] {
-        for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for attacker in [CharacterId::Striker, CharacterId::Powerhouse] {
+        for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
             for player in 0..2 {
                 for facing in [-1.0, 1.0] {
                     for placement in 0..3 {
@@ -158,8 +158,8 @@ fn late_headbutt_confirm_preserves_the_final_geometry_miss_instead_of_inventing_
         AttackId::Heavy,
         AttackId::SolarClub,
     ];
-    for attacker in [CharacterId::Faynominaal, CharacterId::Qucee] {
-        for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for attacker in [CharacterId::Striker, CharacterId::Powerhouse] {
+        for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
             for player in 0..2 {
                 for facing in [-1.0, 1.0] {
                     for placement in 0..3 {
@@ -169,7 +169,7 @@ fn late_headbutt_confirm_preserves_the_final_geometry_miss_instead_of_inventing_
                         let (hits, starts, closest_miss) = route(&mut game, player, &moves, 6);
                         assert_eq!(starts, moves);
                         let misses =
-                            attacker == CharacterId::Qucee && victim == CharacterId::Faynominaal;
+                            attacker == CharacterId::Powerhouse && victim == CharacterId::Striker;
                         assert_eq!(
                             hits,
                             if misses {
@@ -213,8 +213,8 @@ fn existing_shortcut_low_and_forward_routes_keep_continuity_but_direct_punch_hea
         ],
         &[AttackId::ForwardPunch, AttackId::Heavy, AttackId::SolarClub],
     ];
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
-        for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
+        for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
             for player in 0..2 {
                 for facing in [-1.0, 1.0] {
                     for placement in 0..3 {
@@ -250,7 +250,7 @@ fn existing_shortcut_low_and_forward_routes_keep_continuity_but_direct_punch_hea
 
 #[test]
 fn follow_punch_requires_a_fresh_confirmed_neutral_edge_and_cannot_be_a_third_jab() {
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
         for player in 0..2 {
             let mut game = fixture([character; 2], player, 1.0, 1);
             starter(&mut game, player);
@@ -330,7 +330,7 @@ fn follow_punch_requires_a_fresh_confirmed_neutral_edge_and_cannot_be_a_third_ja
 
 #[test]
 fn late_confirm_cannot_rescue_a_recovered_victim_or_create_a_delayed_standalone_follow() {
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
         let mut game = fixture([character; 2], 0, 1.0, 1);
         starter(&mut game, 0);
         while game.hitstop > 0 {
@@ -372,7 +372,7 @@ fn late_confirm_cannot_rescue_a_recovered_victim_or_create_a_delayed_standalone_
 
 #[test]
 fn snapshots_replay_the_latched_second_jab_and_air_landing_never_enters_the_ground_chain() {
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
         let mut game = fixture([character; 2], 0, 1.0, 1);
         starter(&mut game, 0);
         game.step([
@@ -417,7 +417,7 @@ fn snapshots_replay_the_latched_second_jab_and_air_landing_never_enters_the_grou
 
 #[test]
 fn first_hit_and_guard_keep_their_original_impulses_and_conversion_cannot_restore_expired_stun() {
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
         for (id, impulse) in [
             (AttackId::StandPunch, 2.5),
             (AttackId::StandKick, 5.0),
@@ -491,7 +491,7 @@ fn first_hit_and_guard_keep_their_original_impulses_and_conversion_cannot_restor
 
 #[test]
 fn repeated_light_edges_can_confirm_two_hits_but_cannot_keep_a_guarding_victim_in_a_string() {
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
         let mut game = fixture([character; 2], 0, 1.0, 1);
         starter(&mut game, 0);
         let mut largest = 1;

@@ -163,8 +163,8 @@ fn projectile_fixture(cpu: CharacterId, foe: CharacterId, facing: f32, gap: f32)
 
 #[test]
 fn cpu_dumbbell_approaches_out_of_range_but_keeps_reachable_shots_and_fay_range() {
-    for cpu in [CharacterId::Faynominaal, CharacterId::Qucee] {
-        for foe in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for cpu in [CharacterId::Striker, CharacterId::Powerhouse] {
+        for foe in [CharacterId::Striker, CharacterId::Powerhouse] {
             for facing in [-1.0, 1.0] {
                 for (difficulty, tick) in [
                     (Difficulty::Easy, 318),
@@ -175,7 +175,7 @@ fn cpu_dumbbell_approaches_out_of_range_but_keeps_reachable_shots_and_fay_range(
                         let mut game = projectile_fixture(cpu, foe, facing, gap);
                         game.tick = tick;
                         let command = game.cpu_input_with_difficulty(difficulty);
-                        let reachable = cpu == CharacterId::Faynominaal || gap == 240.0;
+                        let reachable = cpu == CharacterId::Striker || gap == 240.0;
                         assert_eq!(command.special, reachable);
                         assert_eq!(command.right, facing > 0.0);
                         assert_eq!(command.left, facing < 0.0);
@@ -210,17 +210,17 @@ fn cpu_dumbbell_approaches_out_of_range_but_keeps_reachable_shots_and_fay_range(
 #[test]
 fn cpu_dumbbell_reach_matches_the_real_final_expiry_contact_in_both_facings() {
     for player in 0..2 {
-        for foe in [CharacterId::Faynominaal, CharacterId::Qucee] {
+        for foe in [CharacterId::Striker, CharacterId::Powerhouse] {
             for facing in [-1.0, 1.0] {
                 for clearance in [-0.125, 0.125] {
-                    let mut game = projectile_fixture(CharacterId::Qucee, foe, facing, 300.0);
+                    let mut game = projectile_fixture(CharacterId::Powerhouse, foe, facing, 300.0);
                     game.tick = 159;
                     let mut projectile = Projectile {
                         owner: 1,
                         x: game.fighters[1].x
                             + facing
                                 * (Projectile::SPAWN_OFFSET
-                                    + Projectile::SPEED * f32::from(Projectile::QUCEE_LIFE)),
+                                    + Projectile::SPEED * f32::from(Projectile::POWERHOUSE_LIFE)),
                         y: Projectile::HEIGHT,
                         direction: facing,
                         life: 1,

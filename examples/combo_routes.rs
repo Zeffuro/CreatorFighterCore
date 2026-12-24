@@ -288,11 +288,11 @@ fn main() {
     if forward_ranges {
         routes.retain(|route| matches!(route[0], AttackId::ForwardPunch | AttackId::ForwardKick));
     }
-    for attacker in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for attacker in [CharacterId::Striker, CharacterId::Powerhouse] {
         if selected.is_some_and(|character| character != attacker) {
             continue;
         }
-        for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+        for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
             for route in &routes {
                 for &starting_meter in &meters {
                     for &gap in &gaps {

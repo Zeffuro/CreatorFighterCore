@@ -45,7 +45,7 @@ impl Rollback {
     }
 
     pub fn with_rules(local_player: usize, rules: MatchRules) -> Result<Self, String> {
-        Self::with_fighters(local_player, rules, [CharacterId::Faynominaal; 2])
+        Self::with_fighters(local_player, rules, [CharacterId::Striker; 2])
     }
 
     pub fn with_fighters(
@@ -287,4 +287,4 @@ mod directional_tests;
 #[cfg(test)]
 mod metrics_tests;
 #[cfg(test)]
-mod qucee_tests;
+mod powerhouse_tests;

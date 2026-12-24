@@ -11,8 +11,8 @@ fn committed(result: &Value, finisher: AttackId) -> bool {
 
 pub(super) fn run() {
     let mut rows = Vec::new();
-    for attacker in [CharacterId::Faynominaal, CharacterId::Qucee] {
-        for victim in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for attacker in [CharacterId::Striker, CharacterId::Powerhouse] {
+        for victim in [CharacterId::Striker, CharacterId::Powerhouse] {
             for follow in [false, true] {
                 for ender in [AttackId::Solar, AttackId::SolarClub] {
                     let mut route = vec![AttackId::StandPunch];

@@ -1,8 +1,8 @@
 use super::{AttackPhase, Fighter, HitLevel, Move, Phase};
 
 pub fn fighter_pose(f: &Fighter, phase: Phase, rival: bool, _clock: u64) -> (&'static str, usize) {
-    if f.character == super::CharacterId::Qucee {
-        return super::qucee_pose::pose(f, phase, rival, _clock);
+    if f.character == super::CharacterId::Powerhouse {
+        return super::powerhouse_pose::pose(f, phase, rival, _clock);
     }
     if f.hp == 0 {
         return ("knockdown", (f.animation_tick as usize / 5).min(3));
@@ -20,14 +20,16 @@ pub fn fighter_pose(f: &Fighter, phase: Phase, rival: bool, _clock: u64) -> (&'s
         return ("win", 3);
     }
     if let Some(pose) = f.throw_pose {
-        if f.throw_character == super::CharacterId::Qucee {
+        if f.throw_character == super::CharacterId::Powerhouse {
             return match pose {
-                super::ThrowPose::Attacker(age) => {
-                    ("throw_over_attacker", super::qucee_pose::throw_frame(age))
-                }
-                super::ThrowPose::Victim(age) => {
-                    ("throw_over_victim", super::qucee_pose::throw_frame(age))
-                }
+                super::ThrowPose::Attacker(age) => (
+                    "throw_over_attacker",
+                    super::powerhouse_pose::throw_frame(age),
+                ),
+                super::ThrowPose::Victim(age) => (
+                    "throw_over_victim",
+                    super::powerhouse_pose::throw_frame(age),
+                ),
             };
         }
         return match pose {

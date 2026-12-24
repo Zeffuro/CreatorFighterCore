@@ -44,12 +44,13 @@ fn profiles(source: &str) -> BTreeMap<String, Vec<FrameBoxes>> {
 }
 
 fn geometry(character: CharacterId, clip: &str, frame: usize) -> &'static FrameBoxes {
-    if character == CharacterId::Qucee {
-        static QUCEE: OnceLock<BTreeMap<String, Vec<FrameBoxes>>> = OnceLock::new();
-        let profiles = QUCEE.get_or_init(|| profiles(include_str!("qucee_collision.json")));
+    if character == CharacterId::Powerhouse {
+        static POWERHOUSE: OnceLock<BTreeMap<String, Vec<FrameBoxes>>> = OnceLock::new();
+        let profiles =
+            POWERHOUSE.get_or_init(|| profiles(include_str!("powerhouse_collision.json")));
         let frames = profiles
             .get(clip)
-            .unwrap_or_else(|| panic!("Missing Qucee collision clip: {clip}"));
+            .unwrap_or_else(|| panic!("Missing Powerhouse collision clip: {clip}"));
         return &frames[frame.min(frames.len() - 1)];
     }
     static PROFILES: OnceLock<BTreeMap<String, Vec<FrameBoxes>>> = OnceLock::new();
@@ -81,7 +82,7 @@ fn geometry(character: CharacterId, clip: &str, frame: usize) -> &'static FrameB
     });
     let frames = profiles
         .get(clip)
-        .unwrap_or_else(|| panic!("Missing Faynominaal collision clip: {clip}"));
+        .unwrap_or_else(|| panic!("Missing Striker collision clip: {clip}"));
     &frames[frame.min(frames.len() - 1)]
 }
 

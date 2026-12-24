@@ -4,22 +4,22 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "kebab-case")]
 pub enum CharacterId {
     #[default]
-    Faynominaal,
-    Qucee,
+    Striker,
+    Powerhouse,
 }
 
 impl CharacterId {
     pub const fn as_str(self) -> &'static str {
         match self {
-            Self::Faynominaal => "faynominaal",
-            Self::Qucee => "qucee",
+            Self::Striker => "striker",
+            Self::Powerhouse => "powerhouse",
         }
     }
 
     pub fn from_id(id: &str) -> Option<Self> {
         match id {
-            "faynominaal" => Some(Self::Faynominaal),
-            "qucee" => Some(Self::Qucee),
+            "striker" => Some(Self::Striker),
+            "powerhouse" => Some(Self::Powerhouse),
             _ => None,
         }
     }

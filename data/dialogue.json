@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "default": {
+    "prefight": {
+      "nl": [
+        "Klaar?"
+      ],
+      "en": [
+        "Ready?"
+      ]
+    },
+    "victory": {
+      "nl": [
+        "Goed gespeeld."
+      ],
+      "en": [
+        "Well played."
+      ]
+    },
+    "taunt": {
+      "nl": [
+        "Kom maar op!"
+      ],
+      "en": [
+        "Come on!"
+      ]
+    }
+  },
+  "fighters": {
+    "powerhouse": {
+      "opponents": {
+        "striker": {
+          "prefight_first": true,
+          "prefight": {
+            "nl": [
+              "Ben je klaar?"
+            ],
+            "en": [
+              "Are you ready?"
+            ]
+          }
+        }
+      }
+    },
+    "striker": {
+      "opponents": {
+        "powerhouse": {
+          "prefight": {
+            "nl": [
+              "Zeker weten."
+            ],
+            "en": [
+              "You bet."
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[workspace]
+members = ["server", "protocol", "connect"]
+resolver = "3"
+
+[profile.dev]
+incremental = false
+
+[profile.test]
+incremental = false
+
+[profile.release]
+incremental = false
+lto = "thin"
+codegen-units = 1
+strip = true

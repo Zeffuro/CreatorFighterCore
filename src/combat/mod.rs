@@ -17,12 +17,12 @@ mod match_state;
 mod motion_tests;
 mod pose;
 #[cfg(test)]
-mod qucee_contact_tests;
-mod qucee_pose;
-mod qucee_state;
+mod powerhouse_contact_tests;
+mod powerhouse_pose;
+mod powerhouse_state;
 #[cfg(test)]
-mod qucee_tests;
-mod qucee_throw;
+mod powerhouse_tests;
+mod powerhouse_throw;
 mod rules;
 pub mod telemetry;
 #[cfg(test)]
@@ -34,7 +34,7 @@ pub use difficulty::Difficulty;
 pub use fighter::Fighter;
 pub use match_state::Match;
 pub use pose::fighter_pose;
-pub use qucee_throw::{HIGH_THROW_RELEASE_AGE, HIGH_THROW_TOSS_AGE};
+pub use powerhouse_throw::{HIGH_THROW_RELEASE_AGE, HIGH_THROW_TOSS_AGE};
 pub use rules::MatchRules;
 pub use throw_motion::THROW_TOSS_AGE;
 pub use throws::{THROW_RANGE, THROW_RELEASE_AGE, THROW_TECH_CHECKS};

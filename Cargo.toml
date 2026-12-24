@@ -8,9 +8,23 @@ publish = false
 [lib]
 name = "creator_fighter"
 
+[features]
+default = []
+online = ["dep:creator-fighter-connect", "dep:tokio"]
+controllers = ["dep:gilrs"]
+
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1.0"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+creator-fighter-connect = { path = "lobby/connect", features = ["native"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"], optional = true }
+gilrs = { version = "=0.11.2", optional = true }
+
+[[example]]
+name = "netplay_headless"
+required-features = ["online"]
 
 [build-dependencies]
 sha2 = "0.10"

@@ -17,7 +17,7 @@ fn inputs(player: usize, input: Input) -> [Input; 2] {
 
 #[test]
 fn attack_and_jump_buffers_accept_five_blocked_updates_and_expire_at_six() {
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
         for player in 0..2 {
             for blocked_updates in [4, 5, 6, 7] {
                 for jump in [false, true] {
@@ -52,7 +52,7 @@ fn attack_and_jump_buffers_accept_five_blocked_updates_and_expire_at_six() {
 
 #[test]
 fn hitstop_preserves_the_full_buffer_window_and_replays_deterministically() {
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
         for player in 0..2 {
             for hitstop in [1, 10, 60] {
                 for jump in [false, true] {
@@ -93,7 +93,7 @@ fn hitstop_preserves_the_full_buffer_window_and_replays_deterministically() {
 
 #[test]
 fn render_frame_tap_staging_survives_release_and_consumes_each_edge_once() {
-    for character in [CharacterId::Faynominaal, CharacterId::Qucee] {
+    for character in [CharacterId::Striker, CharacterId::Powerhouse] {
         for player in 0..2 {
             let mut queued = Input::default();
             queued.merge(Input {

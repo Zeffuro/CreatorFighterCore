@@ -22,7 +22,7 @@ pub(super) fn pose(
             ThrowPose::Attacker(age) => ("throw_over_attacker", throw_frame(age)),
             ThrowPose::Victim(age) => (
                 "throw_over_victim",
-                if fighter.throw_character == super::CharacterId::Qucee {
+                if fighter.throw_character == super::CharacterId::Powerhouse {
                     throw_frame(age)
                 } else {
                     super::throw_motion::frames(age).1
@@ -148,7 +148,7 @@ pub(super) fn throw_frame(age: u16) -> usize {
         0
     } else if age < 16 {
         1
-    } else if age < super::qucee_throw::HIGH_THROW_RELEASE_AGE {
+    } else if age < super::powerhouse_throw::HIGH_THROW_RELEASE_AGE {
         2
     } else {
         3

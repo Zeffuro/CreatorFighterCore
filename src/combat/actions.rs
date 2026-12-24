@@ -67,7 +67,10 @@ impl Fighter {
             return false;
         };
         let kind = id.move_kind();
-        if self.character == super::CharacterId::Qucee && kind == Move::Solar && self.dumbbell_out {
+        if self.character == super::CharacterId::Powerhouse
+            && kind == Move::Solar
+            && self.dumbbell_out
+        {
             self.buffered_move = None;
             return false;
         }

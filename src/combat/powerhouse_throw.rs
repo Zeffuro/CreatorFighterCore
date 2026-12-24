@@ -7,11 +7,11 @@ const FLOOR_MARGIN: f32 = 176.0;
 
 pub(super) fn offset(age: u16, victim: CharacterId) -> (f32, f32) {
     if age < HIGH_THROW_TOSS_AGE {
-        let frame = super::qucee_pose::throw_frame(age);
-        let (x, y) = super::throw_motion::attached(CharacterId::Qucee, victim, frame, frame);
+        let frame = super::powerhouse_pose::throw_frame(age);
+        let (x, y) = super::throw_motion::attached(CharacterId::Powerhouse, victim, frame, frame);
         return (x, if age < 8 { 0.0 } else { y });
     }
-    let (x, y) = super::throw_motion::attached(CharacterId::Qucee, victim, 1, 1);
+    let (x, y) = super::throw_motion::attached(CharacterId::Powerhouse, victim, 1, 1);
     let before = super::throw_motion::hips(victim, 1);
     let after = super::throw_motion::hips(victim, 2);
     let start_x = x - before[0] + after[0];
@@ -70,7 +70,7 @@ impl Match {
             fighter.taunt = 0;
             fighter.buffered_move = None;
             fighter.buffered_jump = 0;
-            fighter.throw_character = CharacterId::Qucee;
+            fighter.throw_character = CharacterId::Powerhouse;
             fighter.throw_pose = Some(if attacker {
                 ThrowPose::Attacker(grapple.age)
             } else {
