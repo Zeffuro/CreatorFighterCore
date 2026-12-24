@@ -1,0 +1,24 @@
+use super::{CharacterId, Match, ThrowPose};
+
+impl Match {
+    pub(super) fn discard_interrupted_dumbbells(&mut self) {
+        self.projectiles.retain(|projectile| {
+            let owner = &self.fighters[projectile.owner];
+            owner.character != CharacterId::Qucee
+                || (owner.stun == 0
+                    && owner.hp > 0
+                    && owner.knockdown == 0
+                    && !matches!(owner.throw_pose, Some(ThrowPose::Victim(_))))
+        });
+    }
+
+    pub(super) fn refresh_equipment(&mut self) {
+        for (index, fighter) in self.fighters.iter_mut().enumerate() {
+            fighter.dumbbell_out = fighter.character == CharacterId::Qucee
+                && self
+                    .projectiles
+                    .iter()
+                    .any(|projectile| projectile.owner == index);
+        }
+    }
+}

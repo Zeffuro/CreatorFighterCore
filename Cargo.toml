@@ -1,0 +1,31 @@
+[package]
+name = "creator-fighter-core"
+version = "0.1.0"
+edition = "2021"
+description = "Headless fixed-step 2D fighting simulation and rollback"
+publish = false
+
+[lib]
+name = "creator_fighter"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+
+[build-dependencies]
+sha2 = "0.10"
+
+[profile.dev]
+incremental = false
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.test]
+incremental = false
+
+[profile.release]
+incremental = false
+lto = "thin"
+codegen-units = 1
